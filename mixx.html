@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Ji Groups - Digital Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { -webkit-user-select: none; user-select: none; background: #f8fafc; font-family: 'Inter', sans-serif; }
+        .hidden { display: none; }
+        .sidebar-item { transition: all 0.3s; cursor: pointer; border-radius: 10px; margin-bottom: 4px; }
+        .sidebar-item:hover { background: #eff6ff; color: #2563eb; }
+        .active-subject { background: #2563eb !important; color: white !important; }
+        .sub-menu { margin-left: 16px; border-left: 2px solid #e2e8f0; padding-left: 12px; margin-top: 4px; margin-bottom: 12px; }
+        .sub-item { padding: 8px; font-size: 0.85rem; color: #64748b; cursor: pointer; border-radius: 6px; transition: 0.2s; }
+        .sub-item:hover { background: #f1f5f9; color: #2563eb; }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body oncontextmenu="return false">
+
+    <div id="login-screen" class="min-h-screen flex items-center justify-center p-6">
+        <div class="max-w-md w-full bg-white rounded-[2.5rem] shadow-2xl p-10 border-b-8 border-blue-600">
+            <h1 class="text-4xl font-black text-blue-900 text-center italic mb-8 tracking-tighter">SHREE JI</h1>
+            <form id="entry-form" class="space-y-4">
+                <input type="text" id="student-name" required class="w-full px-5 py-4 bg-gray-50 border border-gray-100 rounded-2xl outline-none focus:border-blue-500 transition-all" placeholder="Full Name">
+                <input type="text" id="aim-college" required class="w-full px-5 py-4 bg-gray-50 border border-gray-100 rounded-2xl outline-none focus:border-blue-500 transition-all" placeholder="Aim College (e.g. SRCC)">
+                <button type="submit" class="w-full bg-blue-600 text-white font-black py-4 rounded-2xl shadow-xl hover:bg-blue-700 active:scale-95 transition-all uppercase tracking-widest">Enter Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="dashboard" class="hidden min-h-screen flex flex-col">
+        <header class="bg-white border-b p-4 flex justify-between items-center px-6 md:px-12 shadow-sm sticky top-0 z-50">
+            <h2 class="text-2xl font-black text-blue-600 italic tracking-tighter">SHREE JI GROUPS</h2>
+            <div class="flex items-center gap-6">
+                <div class="text-right hidden md:block">
+                    <p id="user-display" class="font-bold text-gray-800 text-sm leading-none"></p>
+                    <p id="aim-display" class="text-[10px] text-blue-500 font-bold uppercase"></p>
+                </div>
+                <button onclick="logout()" class="bg-gray-100 p-2 rounded-full hover:bg-red-50 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="flex flex-1 overflow-hidden">
+            <aside class="w-80 bg-white border-r p-6 overflow-y-auto hidden md:block">
+                <h3 class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-6">Course Modules</h3>
+                
+                <div class="space-y-2">
+                    <div onclick="toggleMenu('acc-menu')" class="sidebar-item p-4 font-bold text-gray-700 flex justify-between items-center bg-gray-50">
+                        Accounts <span>+</span>
+                    </div>
+                    <div id="acc-menu" class="hidden sub-menu">
+                        <div class="sub-item" onclick="selectUnit('Unit I: Accounting for Partnership')">Unit I: Accounting for Partnership</div>
+                        <div class="sub-item" onclick="selectUnit('Unit II: Reconstitution of Partnership')">Unit II: Reconstitution of Partnership</div>
+                        <div class="sub-item" onclick="selectUnit('Unit III: Dissolution of Partnership Firm')">Unit III: Dissolution of Partnership Firm</div>
+                        <div class="sub-item" onclick="selectUnit('Unit IV: Company Accounts')">Unit IV: Company Accounts</div>
+                        <div class="sub-item" onclick="selectUnit('Unit V: Analysis of Financial Statements')">Unit V: Analysis of Financial Statements</div>
+                    </div>
+
+                    <div onclick="toggleMenu('bst-menu')" class="sidebar-item p-4 font-bold text-gray-700 flex justify-between items-center bg-gray-50">
+                        Business Studies <span>+</span>
+                    </div>
+                    <div id="bst-menu" class="hidden sub-menu">
+                        <div class="sub-item" onclick="selectUnit('Unit 1: Nature & Significance')">Unit 1: Nature and Significance of Management</div>
+                        <div class="sub-item" onclick="selectUnit('Unit 2: Principles of Management')">Unit 2: Principles of Management</div>
+                        <div class="sub-item" onclick="selectUnit('Unit 3: Business Environment')">Unit 3: Business Environment</div>
+                        <div class="sub-item" onclick="selectUnit('Unit 4: Planning')">Unit 4: Planning</div>
+                        <div class="sub-item" onclick="selectUnit('Unit 5: Organising')">Unit 5: Organising</div>
+                        <div class="sub-item" onclick="selectUnit('Unit 6: Staffing')">Unit 6: Staffing</div>
+                        <div class="sub-item" onclick="selectUnit('Unit 7: Directing')">Unit 7: Directing</div>
+                        <div class="sub-item" onclick="selectUnit('Unit 8: Controlling')">Unit 8: Controlling</div>
+                        <div class="sub-item" onclick="selectUnit('Unit 9: Business Finance')">Unit 9: Business Finance</div>
+                        <div class="sub-item" onclick="selectUnit('Unit 10: Financial Markets')">Unit 10: Financial Markets</div>
+                        <div class="sub-item" onclick="selectUnit('Unit 11: Marketing Management')">Unit 11: Marketing Management</div>
+                        <div class="sub-item" onclick="selectUnit('Unit 12: Consumer Protection')">Unit 12: Consumer Protection</div>
+                        <div class="sub-item" onclick="selectUnit('Unit 13: Entrepreneurship')">Unit 13: Entrepreneurship Development</div>
+                    </div>
+
+                    <div onclick="toggleMenu('eco-menu')" class="sidebar-item p-4 font-bold text-gray-700 flex justify-between items-center bg-gray-50">
+                        Economics <span>+</span>
+                    </div>
+                    <div id="eco-menu" class="hidden sub-menu">
+                        <div class="sub-item" onclick="selectUnit('Micro Economics')">Micro Economics</div>
+                        <div class="sub-item" onclick="selectUnit('Macro Economics')">Macro Economics</div>
+                        <div class="sub-item" onclick="selectUnit('Indian Economic Development')">Indian Economic Development</div>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="flex-1 overflow-y-auto p-6 md:p-12">
+                <div id="welcome-box" class="h-full flex flex-col items-center justify-center text-center">
+                    <div class="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <h2 class="text-4xl font-black text-gray-800 mb-2 uppercase italic tracking-tighter">WELCOME TO SHREE JI GROUPS</h2>
+                    <p class="text-gray-400 font-medium">Select a module from the sidebar to begin your learning journey.</p>
+                </div>
+
+                <div id="section-view" class="hidden">
+                    <nav class="flex mb-8 text-sm font-bold text-gray-400 uppercase tracking-widest">
+                        <span>Dashboard</span> <span class="mx-2">/</span> <span class="text-blue-600" id="bread-unit">Unit Name</span>
+                    </nav>
+                    <div class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-gray-100">
+                        <h3 id="view-title" class="text-3xl font-black text-gray-800 mb-4">Unit Title</h3>
+                        <div class="h-1.5 w-20 bg-blue-600 rounded-full mb-8"></div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mt-10">
+                            <div class="p-6 bg-blue-50 rounded-3xl border border-blue-100 hover:shadow-lg transition-all cursor-pointer">
+                                <h4 class="font-bold text-blue-700 mb-2 text-xl">Practice Quiz</h4>
+                                <p class="text-blue-600/70 text-sm">Attempt CBT style questions for this unit.</p>
+                            </div>
+                            <div class="p-6 bg-gray-50 rounded-3xl border border-gray-100 hover:shadow-lg transition-all cursor-pointer">
+                                <h4 class="font-bold text-gray-700 mb-2 text-xl">Study Notes</h4>
+                                <p class="text-gray-400 text-sm">Access premium PDF materials and lectures.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const loginScreen = document.getElementById('login-screen');
+        const dashboard = document.getElementById('dashboard');
+        const entryForm = document.getElementById('entry-form');
+
+        // Login Logic
+        window.onload = () => {
+            const name = localStorage.getItem('sj_name');
+            const college = localStorage.getItem('sj_college');
+            if (name) loadDashboard(name, college);
+        };
+
+        entryForm.onsubmit = (e) => {
+            e.preventDefault();
+            const name = document.getElementById('student-name').value;
+            const college = document.getElementById('aim-college').value;
+            localStorage.setItem('sj_name', name);
+            localStorage.setItem('sj_college', college);
+            loadDashboard(name, college);
+        };
+
+        function loadDashboard(name, college) {
+            loginScreen.classList.add('hidden');
+            dashboard.classList.remove('hidden');
+            document.getElementById('user-display').innerText = name;
+            document.getElementById('aim-display').innerText = `Target: ${college}`;
+        }
+
+        function logout() {
+            localStorage.clear();
+            location.reload();
+        }
+
+        // Sidebar Toggle
+        function toggleMenu(menuId) {
+            const menus = ['acc-menu', 'bst-menu', 'eco-menu'];
+            menus.forEach(id => {
+                if(id !== menuId) document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(menuId).classList.toggle('hidden');
+        }
+
+        // Unit Selection
+        function selectUnit(unitName) {
+            document.getElementById('welcome-box').classList.add('hidden');
+            document.getElementById('section-view').classList.remove('hidden');
+            document.getElementById('view-title').innerText = unitName;
+            document.getElementById('bread-unit').innerText = unitName;
+        }
+
+        // Security
+        document.onkeydown = (e) => {
+            if(e.ctrlKey && [67, 85, 83, 73].includes(e.keyCode)) return false;
+        };
+    </script>
+</body>
+</html>
+<div class="flex flex-1 overflow-hidden">
+    <aside class="w-72 bg-white border-r p-6 overflow-y-auto hidden lg:block">
+        </aside>
+
+    <main class="flex-1 overflow-y-auto p-6 md:p-10">
+        <div id="welcome-box"> ... </div>
+        <div id="section-view" class="hidden"> ... </div>
+    </main>
+
+    <aside class="w-80 bg-gray-50 border-l p-6 overflow-y-auto hidden xl:block">
+        <h3 class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-6">Performance Tracker</h3>
+        
+        <div class="grid grid-cols-2 gap-3 mb-8">
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                <p class="text-[10px] text-gray-400 font-bold uppercase">Tests</p>
+                <p id="stat-total" class="text-2xl font-black text-blue-600">0</p>
+            </div>
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                <p class="text-[10px] text-gray-400 font-bold uppercase">Avg %</p>
+                <p id="stat-avg" class="text-2xl font-black text-green-500">0%</p>
+            </div>
+        </div>
+
+        <div class="space-y-4">
+            <h4 class="text-xs font-bold text-gray-700 flex justify-between">
+                Recent Attempts <span class="text-blue-500 text-[10px] cursor-pointer" onclick="clearHistory()">Clear</span>
+            </h4>
+            <div id="history-list" class="space-y-3">
+                <p class="text-xs text-gray-400 italic text-center py-10">No tests taken today.</p>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<script>
+    // --- Result Logic ---
+
+    // Load History on Startup
+    window.addEventListener('load', () => {
+        displayHistory();
+    });
+
+    // Mock function: Test submit hone par ise call karein
+    function saveTestResult(subject, score, total) {
+        let history = JSON.parse(localStorage.getItem('sj_history') || "[]");
+        
+        const newResult = {
+            subject: subject,
+            score: score,
+            total: total,
+            percentage: Math.round((score / total) * 100),
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        };
+
+        history.unshift(newResult); // Naya result sabse upar
+        localStorage.setItem('sj_history', JSON.stringify(history));
+        displayHistory();
+    }
+
+    function displayHistory() {
+        const list = document.getElementById('history-list');
+        const history = JSON.parse(localStorage.getItem('sj_history') || "[]");
+        
+        if(history.length === 0) return;
+
+        list.innerHTML = '';
+        let totalPct = 0;
+
+        history.forEach(res => {
+            totalPct += res.percentage;
+            list.innerHTML += `
+                <div class="bg-white p-4 rounded-2xl border border-gray-100 shadow-sm transition-all hover:border-blue-200">
+                    <div class="flex justify-between items-start mb-1">
+                        <p class="text-[11px] font-bold text-gray-800 truncate w-32">${res.subject}</p>
+                        <p class="text-[9px] font-bold text-gray-400">${res.time}</p>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="w-full bg-gray-100 h-1.5 rounded-full mr-3">
+                            <div class="bg-blue-500 h-1.5 rounded-full" style="width: ${res.percentage}%"></div>
+                        </div>
+                        <span class="text-xs font-black text-blue-600">${res.score}/${res.total}</span>
+                    </div>
+                </div>
+            `;
+        });
+
+        // Update Stats
+        document.getElementById('stat-total').innerText = history.length;
+        document.getElementById('stat-avg').innerText = Math.round(totalPct / history.length) + "%";
+    }
+
+    function clearHistory() {
+        if(confirm("Delete all history?")) {
+            localStorage.removeItem('sj_history');
+            location.reload();
+        }
+    }
+</script>
